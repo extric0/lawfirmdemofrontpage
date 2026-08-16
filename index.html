@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Halstead &amp; Yousef Advocates — Dubai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F3EEE1;
+    --surface: #FFFFFF;
+    --folder: #E7DCC0;
+    --ink: #1B2430;
+    --muted: #6B6558;
+    --line: #DED4BB;
+    --navy: #1F3A5F;
+    --navy-dark: #142840;
+    --brass: #A67C3D;
+    --brass-dark: #8C6530;
+    --redseal: #8B3A3A;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'Inter', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+  h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
+
+  /* ---------- Header ---------- */
+  header { position: sticky; top: 0; z-index: 100; background: rgba(243,238,225,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; max-width: 1120px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: 'Fraunces', serif; font-weight: 600; font-size: 18px; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 4px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 13px; flex-shrink: 0; }
+  .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 14.5px; font-weight: 500; }
+  .nav-links a { text-decoration: none; color: var(--ink); }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-cta { background: var(--navy); color: #fff; border: none; padding: 10px 18px; border-radius: 3px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .nav-cta:hover { background: var(--navy-dark); }
+  @media (max-width: 780px) { .nav-links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 88px 24px 72px; }
+  .hero-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.12; margin: 14px 0 18px; }
+  .hero p { font-size: 17px; color: var(--muted); max-width: 46ch; margin-bottom: 30px; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary { background: var(--brass); color: #fff; border: none; padding: 13px 24px; border-radius: 3px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .btn-primary:hover { background: var(--brass-dark); }
+  .btn-secondary { background: none; border: 1.5px solid var(--line); color: var(--ink); padding: 12px 22px; border-radius: 3px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; }
+  .btn-secondary:hover { border-color: var(--navy); color: var(--navy); }
+
+  /* docket-styled hero panel — the signature element */
+  .hero-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0; box-shadow: 0 24px 50px rgba(27,36,48,0.10); overflow: hidden; }
+  .hero-panel-tab { background: var(--navy); color: #fff; padding: 10px 22px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; display: flex; justify-content: space-between; }
+  .hero-panel-body { padding: 22px 24px 24px; }
+  .hero-panel-title { font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 14px; }
+  .hero-hours { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+  .hero-hours:last-of-type { border-bottom: none; }
+  .hero-panel-cta { margin-top: 16px; width: 100%; }
+  @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; } }
+
+  /* ---------- Sections ---------- */
+  section { padding: 76px 24px; }
+  .section-head { max-width: 640px; margin: 0 auto 44px; text-align: center; }
+  .section-head h2 { font-size: clamp(26px, 3.5vw, 34px); margin-top: 10px; }
+  .section-head p { color: var(--muted); margin-top: 10px; font-size: 15.5px; }
+
+  #about { background: var(--surface); }
+  .about-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+  .about-inner p { font-size: 17px; color: var(--muted); }
+
+  .doc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1120px; margin: 0 auto; }
+  .doc-tile { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 26px; position: relative; }
+  .doc-tile-avatar { width: 50px; height: 50px; border-radius: 3px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+  .doc-tile-name { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 600; }
+  .doc-tile-specialty { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--brass-dark); text-transform: uppercase; letter-spacing: 0.04em; margin: 4px 0 12px; }
+  .doc-tile-desc { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+  .doc-tile-days { font-size: 13px; color: var(--navy); font-weight: 600; }
+  @media (max-width: 860px) { .doc-grid { grid-template-columns: 1fr; } }
+
+  /* practice areas — folder-tab styling ties to case-file motif */
+  #services { background: var(--folder); }
+  .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1120px; margin: 0 auto; }
+  .service-card { background: var(--surface); border-radius: 4px; padding: 22px; border: 1px solid var(--line); border-top: 3px solid var(--brass); }
+  .service-card h3 { font-size: 16px; margin-bottom: 8px; }
+  .service-card p { font-size: 13.5px; color: var(--muted); margin: 0; }
+  @media (max-width: 860px) { .service-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .service-grid { grid-template-columns: 1fr; } }
+
+  #contact { background: var(--surface); }
+  .contact-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+  .contact-rows { display: inline-flex; flex-direction: column; gap: 10px; margin: 24px 0 30px; text-align: left; }
+  .contact-row { display: flex; gap: 10px; font-size: 15px; }
+  .contact-row strong { color: var(--navy); }
+
+  footer { background: var(--navy-dark); color: #E7ECF2; padding: 36px 24px; text-align: center; font-size: 13px; }
+  footer .foot-note { opacity: 0.65; margin-top: 8px; font-size: 12px; }
+
+  /* ---------- Chat widget ---------- */
+  #hy-launcher { position: fixed; bottom: 24px; right: 24px; z-index: 999; width: 60px; height: 60px; border-radius: 50%; background: var(--navy); color: #fff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(20,40,64,0.4); }
+  #hy-launcher:hover { background: var(--navy-dark); }
+  #hy-launcher:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+  #hy-panel { position: fixed; bottom: 24px; right: 24px; z-index: 999; width: 380px; height: min(600px, 82vh); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 30px 70px rgba(20,40,64,0.30); display: none; flex-direction: column; overflow: hidden; }
+  .hy-head { background: var(--navy); color: #fff; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .hy-head-left { display: flex; align-items: center; gap: 10px; }
+  .hy-head-avatar { width: 32px; height: 32px; border-radius: 3px; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .hy-head-title { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; }
+  .hy-head-sub { font-size: 11px; opacity: 0.8; display: flex; align-items: center; gap: 5px; margin-top: 1px; }
+  .hy-dot { width: 6px; height: 6px; border-radius: 50%; background: #8FCB9E; }
+  .hy-close { background: none; border: none; color: #fff; opacity: 0.8; cursor: pointer; font-size: 20px; line-height: 1; padding: 4px 6px; }
+  .hy-close:hover { opacity: 1; }
+  .hy-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .hy-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: var(--paper); }
+  .msg { display: flex; flex-direction: column; max-width: 88%; }
+  .msg--bot { align-self: flex-start; }
+  .msg--user { align-self: flex-end; }
+  .bubble { font-size: 13.8px; line-height: 1.55; padding: 10px 13px; border-radius: 8px; }
+  .msg--bot .bubble { background: var(--surface); border: 1px solid var(--line); color: var(--ink); border-bottom-left-radius: 2px; }
+  .msg--user .bubble { background: var(--navy); color: #fff; border-bottom-right-radius: 2px; }
+  .bubble p { margin: 0 0 8px; }
+  .bubble p:last-child { margin-bottom: 0; }
+  .quick-replies { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .quick-reply { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 500; background: var(--surface); border: 1px solid var(--navy); color: var(--navy); border-radius: 3px; padding: 7px 13px; cursor: pointer; }
+  .quick-reply:hover { background: var(--navy); color: #fff; }
+  .quick-reply:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .doc-cards { display: flex; flex-direction: column; gap: 10px; }
+  .doc-card { background: var(--folder); border-radius: 4px; padding: 12px 14px; border-left: 3px solid var(--brass); }
+  .doc-card-name { font-family: 'Fraunces', serif; font-weight: 600; font-size: 14.5px; }
+  .doc-card-specialty { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--brass-dark); text-transform: uppercase; margin: 2px 0 6px; }
+  .doc-card-desc { font-size: 12.5px; color: var(--muted); margin: 0 0 6px; }
+  .doc-card-days { font-size: 11.5px; color: var(--navy); font-weight: 600; margin-bottom: 8px; }
+  .doc-book-btn { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; background: var(--brass); color: #fff; border: none; border-radius: 3px; padding: 6px 12px; cursor: pointer; }
+  .doc-book-btn:hover { background: var(--brass-dark); }
+  .hours-list { margin-bottom: 10px; }
+  .hours-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .hours-row:last-child { border-bottom: none; }
+  .avail-date { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--navy); text-transform: uppercase; letter-spacing: 0.03em; margin: 10px 0 4px; }
+  .avail-date:first-of-type { margin-top: 4px; }
+  .avail-times { margin: 0 0 4px; padding-left: 18px; font-size: 13px; }
+  .demo-note { font-size: 11.5px; color: var(--muted); font-style: italic; margin-top: 8px; }
+
+  /* docket / matter intake slip — signature element, reused in confirmation */
+  .ticket { background: linear-gradient(155deg, #FCFAF3, var(--folder)); border: 1px solid var(--line); border-radius: 4px; padding: 0; position: relative; overflow: hidden; }
+  .ticket-stamp { background: var(--navy); color: #fff; padding: 8px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; display: flex; justify-content: space-between; }
+  .ticket-body { padding: 12px 16px 14px; }
+  .ticket::before, .ticket::after { content: ''; position: absolute; width: 14px; height: 14px; background: var(--paper); border-radius: 50%; top: 50%; transform: translateY(-50%); z-index: 2; }
+  .ticket::before { left: -8px; }
+  .ticket::after { right: -8px; }
+  .ticket-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .ticket-row:last-child { border-bottom: none; }
+  .ticket-row span { color: var(--muted); }
+
+  .hy-typing { align-self: flex-start; display: flex; gap: 4px; padding: 10px 13px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; border-bottom-left-radius: 2px; }
+  .hy-typing span { width: 5px; height: 5px; border-radius: 50%; background: var(--navy); animation: hy-bounce 1.1s infinite ease-in-out; }
+  .hy-typing span:nth-child(2) { animation-delay: 0.15s; }
+  .hy-typing span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes hy-bounce { 0%,60%,100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+  .hy-inputbar { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); background: var(--surface); flex-shrink: 0; }
+  .hy-input { flex: 1; font-family: 'Inter', sans-serif; font-size: 13.5px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); min-width: 0; }
+  .hy-input:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+  .hy-send { width: 34px; height: 34px; border-radius: 4px; background: var(--navy); color: #fff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .hy-send:hover { background: var(--navy-dark); }
+  .hy-send:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+  @media (max-width: 480px) {
+    #hy-panel { width: calc(100vw - 24px); right: 12px; bottom: 12px; height: min(560px, 78vh); }
+    #hy-launcher { right: 16px; bottom: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand"><span class="brand-mark">H&amp;Y</span> Halstead &amp; Yousef Advocates</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#advocates">Advocates</a></li>
+      <li><a href="#services">Practice Areas</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" id="hy-hero-book">Schedule a Consultation</button>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Dubai, United Arab Emirates</div>
+      <h1>Advocates who prepare your matter before you walk in.</h1>
+      <p>Halstead &amp; Yousef Advocates handles corporate, family, and real estate matters across the UAE — with an intake assistant that can answer questions and open a consultation for you right now.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" id="hy-hero-book-2">Schedule a Consultation</button>
+        <a href="#advocates" class="btn-secondary">Meet Our Advocates</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="hero-panel-tab"><span>Office Hours</span><span>DXB</span></div>
+      <div class="hero-panel-body">
+        <div class="hero-panel-title">Firm Hours</div>
+        <div class="hero-hours"><span>Sunday – Thursday</span><strong>9:00 AM – 6:00 PM</strong></div>
+        <div class="hero-hours"><span>Friday – Saturday</span><strong>Closed</strong></div>
+        <button class="btn-primary hero-panel-cta" id="hy-hero-chat">Ask the Intake Assistant</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-inner">
+    <div class="eyebrow">About the Firm</div>
+    <h2>Precision, without the wait.</h2>
+    <p>Halstead &amp; Yousef Advocates was built on a simple principle: your matter deserves a prepared advocate, not a queue. From corporate structuring to family and property matters, our team combines UAE legal expertise with a process that respects your time — right in the heart of Dubai.</p>
+  </div>
+</section>
+
+<section id="advocates">
+  <div class="section-head">
+    <div class="eyebrow">The Firm</div>
+    <h2>Meet the advocates</h2>
+    <p>Three advocates, one intake process.</p>
+  </div>
+  <div class="doc-grid">
+    <div class="doc-tile">
+      <div class="doc-tile-avatar">OA</div>
+      <div class="doc-tile-name">Omar Al Suwaidi</div>
+      <div class="doc-tile-specialty">Senior Partner — Corporate &amp; Commercial</div>
+      <p class="doc-tile-desc">Advises on company formation, commercial contracts, and cross-border transactions.</p>
+      <div class="doc-tile-days">Available Sunday, Monday, Wednesday</div>
+    </div>
+    <div class="doc-tile">
+      <div class="doc-tile-avatar">SW</div>
+      <div class="doc-tile-name">Sarah Whitfield</div>
+      <div class="doc-tile-specialty">Partner — Family &amp; Personal Status</div>
+      <p class="doc-tile-desc">Advises on divorce, custody, and personal status matters for residents and expatriates.</p>
+      <div class="doc-tile-days">Available Monday, Tuesday, Thursday</div>
+    </div>
+    <div class="doc-tile">
+      <div class="doc-tile-avatar">KH</div>
+      <div class="doc-tile-name">Karim Haddad</div>
+      <div class="doc-tile-specialty">Associate — Real Estate &amp; Property</div>
+      <p class="doc-tile-desc">Advises on property disputes, lease agreements, and off-plan purchase matters.</p>
+      <div class="doc-tile-days">Available Sunday, Tuesday, Wednesday</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-head">
+    <div class="eyebrow">Practice Areas</div>
+    <h2>Where we advise</h2>
+  </div>
+  <div class="service-grid">
+    <div class="service-card"><h3>Corporate &amp; Commercial</h3><p>Company formation, contracts, and commercial disputes.</p></div>
+    <div class="service-card"><h3>Family &amp; Personal Status</h3><p>Divorce, custody, and personal status matters.</p></div>
+    <div class="service-card"><h3>Real Estate &amp; Property</h3><p>Lease disputes, off-plan purchases, and title matters.</p></div>
+    <div class="service-card"><h3>Litigation &amp; Dispute Resolution</h3><p>Civil claims, enforcement, and arbitration support.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="eyebrow">Get In Touch</div>
+    <h2>Open a matter with us</h2>
+    <div class="contact-rows">
+      <div class="contact-row"><strong>Phone</strong> +971 4 555 0182</div>
+      <div class="contact-row"><strong>Location</strong> Dubai, United Arab Emirates</div>
+      <div class="contact-row"><strong>Hours</strong> Sun–Thu 9AM–6PM · Fri–Sat Closed</div>
+    </div>
+    <div>
+      <button class="btn-primary" id="hy-contact-chat">Chat with the Intake Assistant</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Halstead &amp; Yousef Advocates — Dubai, UAE</div>
+  <div class="foot-note">Demo build for a fictional law firm, created to demonstrate this intake assistant.</div>
+</footer>
+
+<!-- Chat launcher + panel -->
+<button id="hy-launcher" aria-label="Open intake assistant">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+
+<div id="hy-panel">
+  <div class="hy-head">
+    <div class="hy-head-left">
+      <div class="hy-head-avatar">⚖️</div>
+      <div>
+        <div class="hy-head-title">Intake Assistant</div>
+        <div class="hy-head-sub"><span class="hy-dot"></span>Online</div>
+      </div>
+    </div>
+    <button class="hy-close" id="hy-close" aria-label="Close chat">&times;</button>
+  </div>
+  <div class="hy-messages" id="hy-messages"></div>
+  <div class="hy-inputbar">
+    <input type="text" class="hy-input" id="hy-input" placeholder="Type a message or choose an option…" />
+    <button class="hy-send" id="hy-send" aria-label="Send">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* =========================================================
+     1. DEMO DATA — swap for a real firm's info later.
+     ========================================================= */
+  const FIRM = {
+    name: "Halstead & Yousef Advocates",
+    phone: "+971 4 555 0182",
+    location: "Dubai, United Arab Emirates",
+    hours: [
+      { days: "Sunday – Thursday", time: "9:00 AM – 6:00 PM" },
+      { days: "Friday – Saturday", time: "Closed" }
+    ]
+  };
+
+  const ADVOCATES = [
+    {
+      id: "omar",
+      name: "Omar Al Suwaidi",
+      specialty: "Senior Partner — Corporate & Commercial",
+      description: "Omar Al Suwaidi advises on company formation, commercial contracts, and cross-border transactions.",
+      daysLabel: "Sunday, Monday, Wednesday",
+      slots: {
+        "Sunday, August 17": ["10:00 AM", "12:30 PM", "4:00 PM"],
+        "Monday, August 18": ["9:30 AM", "2:00 PM", "5:00 PM"]
+      }
+    },
+    {
+      id: "sarah",
+      name: "Sarah Whitfield",
+      specialty: "Partner — Family & Personal Status",
+      description: "Sarah Whitfield advises on divorce, custody, and personal status matters for residents and expatriates.",
+      daysLabel: "Monday, Tuesday, Thursday",
+      slots: {
+        "Monday, August 18": ["11:00 AM", "3:00 PM"],
+        "Thursday, August 21": ["10:30 AM", "1:30 PM", "5:00 PM"]
+      }
+    },
+    {
+      id: "karim",
+      name: "Karim Haddad",
+      specialty: "Associate — Real Estate & Property",
+      description: "Karim Haddad advises on property disputes, lease agreements, and off-plan purchase matters.",
+      daysLabel: "Sunday, Tuesday, Wednesday",
+      slots: {
+        "Sunday, August 17": ["9:00 AM", "1:00 PM"],
+        "Wednesday, August 20": ["10:00 AM", "2:30 PM", "5:30 PM"]
+      }
+    }
+  ];
+
+  const FAQ = [
+    { q: "What are your office hours?", a: "We're open Sunday–Thursday, 9:00 AM–6:00 PM. Closed Friday and Saturday." },
+    { q: "Where are you located?", a: "We're located in Dubai, United Arab Emirates." },
+    { q: "How do I book a consultation?", a: "Right here — choose \"Schedule a Consultation\" and I'll walk you through it." },
+    { q: "Which advocates are available?", a: "Omar Al Suwaidi (Corporate & Commercial), Sarah Whitfield (Family & Personal Status), and Karim Haddad (Real Estate & Property)." },
+    { q: "How can I contact the intake team?", a: "Call us at " + FIRM.phone + ", or I can send your message straight to our intake team." },
+    { q: "Do I need an appointment?", a: "Yes — booking ahead means the right advocate can review your matter before you arrive." }
+  ];
+
+  const LEGAL_RED_FLAGS = [
+    "will i win", "what are my chances", "how much compensation", "am i guilty",
+    "is this legal", "give me legal advice", "what should i do legally",
+    "what's my case worth", "whats my case worth", "can you represent me right now",
+    "am i liable", "will i go to jail", "should i sign"
+  ];
+
+  function getAdvocate(id) { return ADVOCATES.find(function(a) { return a.id === id; }); }
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function(c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function docketNumber() {
+    const d = new Date();
+    const pad = function(n) { return String(n).padStart(2, '0'); };
+    return 'MTR-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + String(Math.floor(Math.random() * 900) + 100);
+  }
+
+  /* =========================================================
+     2. STORAGE — local only, no backend
+     ========================================================= */
+  function saveConsultation(record) {
+    const list = JSON.parse(localStorage.getItem('hyaConsultations') || '[]');
+    list.unshift(record);
+    localStorage.setItem('hyaConsultations', JSON.stringify(list));
+  }
+  function saveIntakeRequest(record) {
+    const list = JSON.parse(localStorage.getItem('hyaIntakeRequests') || '[]');
+    list.unshift(record);
+    localStorage.setItem('hyaIntakeRequests', JSON.stringify(list));
+  }
+
+  /* =========================================================
+     3. WIDGET UI PLUMBING
+     ========================================================= */
+  const launcher = document.getElementById('hy-launcher');
+  const panel = document.getElementById('hy-panel');
+  const closeBtn = document.getElementById('hy-close');
+  const messagesEl = document.getElementById('hy-messages');
+  const inputEl = document.getElementById('hy-input');
+  const sendBtn = document.getElementById('hy-send');
+
+  let pendingTextHandler = null;
+  let hasGreeted = false;
+
+  function openPanel() {
+    panel.style.display = 'flex';
+    launcher.style.display = 'none';
+    if (!hasGreeted) {
+      hasGreeted = true;
+      botMessage("Hello, and welcome to Halstead &amp; Yousef Advocates. How can I help you today?", mainMenuButtons());
+    }
+    inputEl.focus();
+  }
+  function closePanel() { panel.style.display = 'none'; launcher.style.display = 'flex'; }
+
+  launcher.addEventListener('click', openPanel);
+  closeBtn.addEventListener('click', closePanel);
+  document.getElementById('hy-hero-book').addEventListener('click', function() { openPanel(); goBookingStart(); });
+  document.getElementById('hy-hero-book-2').addEventListener('click', function() { openPanel(); goBookingStart(); });
+  document.getElementById('hy-hero-chat').addEventListener('click', openPanel);
+  document.getElementById('hy-contact-chat').addEventListener('click', openPanel);
+
+  function addUserMessage(text) {
+    const wrap = document.createElement('div');
+    wrap.className = 'msg msg--user';
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = text;
+    wrap.appendChild(bubble);
+    messagesEl.appendChild(wrap);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function botMessage(html, buttons, opts) {
+    opts = opts || {};
+    const wrap = document.createElement('div');
+    wrap.className = 'msg msg--bot';
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.innerHTML = html;
+    wrap.appendChild(bubble);
+    if (buttons && buttons.length) {
+      const row = document.createElement('div');
+      row.className = 'quick-replies';
+      buttons.forEach(function(b) {
+        const btn = document.createElement('button');
+        btn.className = 'quick-reply';
+        btn.type = 'button';
+        btn.textContent = b.label;
+        btn.addEventListener('click', function() { addUserMessage(b.label); b.action(); });
+        row.appendChild(btn);
+      });
+      wrap.appendChild(row);
+    }
+    messagesEl.appendChild(wrap);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    if (opts.afterRender) opts.afterRender(wrap);
+    return wrap;
+  }
+
+  function askForText(promptText, placeholder, handler) {
+    botMessage(promptText, []);
+    pendingTextHandler = handler;
+    inputEl.placeholder = placeholder;
+  }
+
+  function handleUserInput(raw) {
+    const text = raw.trim();
+    if (!text) return;
+    addUserMessage(text);
+    inputEl.value = '';
+    if (pendingTextHandler) {
+      const handler = pendingTextHandler;
+      pendingTextHandler = null;
+      inputEl.placeholder = 'Type a message or choose an option…';
+      handler(text);
+      return;
+    }
+    parseCommand(text)();
+  }
+
+  sendBtn.addEventListener('click', function() { handleUserInput(inputEl.value); });
+  inputEl.addEventListener('keydown', function(e) { if (e.key === 'Enter') handleUserInput(inputEl.value); });
+
+  /* =========================================================
+     4. COMMAND PARSER
+     ========================================================= */
+  function parseCommand(raw) {
+    const t = raw.toLowerCase();
+    if (LEGAL_RED_FLAGS.some(function(f) { return t.indexOf(f) !== -1; })) return goLegalSafety;
+    if (/\b(book|consult|consultation|appointment|schedule)\b/.test(t)) return goBookingStart;
+    if (/\b(advocate|advocates|lawyer|lawyers|attorney)\b/.test(t)) return goAdvocates;
+    if (/\b(available|availability)\b/.test(t)) return goAvailability;
+    if (/\b(hour|hours|timing|timings|open)\b/.test(t)) return goTimings;
+    if (/\b(faq|question|questions|help)\b/.test(t)) return goFAQ;
+    if (/\b(intake|reception|human|person)\b/.test(t) || t.indexOf('talk to someone') !== -1) return goIntake;
+    return goUnknown;
+  }
+
+  /* =========================================================
+     5. MAIN MENU
+     ========================================================= */
+  function mainMenuButtons() {
+    return [
+      { label: '📋 Schedule a Consultation', action: goBookingStart },
+      { label: '⚖️ Our Advocates', action: goAdvocates },
+      { label: '🕐 Office Hours', action: goTimings },
+      { label: '🔎 Check Availability', action: goAvailability },
+      { label: '❓ Common Questions', action: goFAQ },
+      { label: '👤 Talk to Intake Team', action: goIntake }
+    ];
+  }
+  function goMainMenu() { botMessage('How can I help you today?', mainMenuButtons()); }
+
+  /* =========================================================
+     6. ADVOCATES
+     ========================================================= */
+  function goAdvocates() {
+    const html = '<div class="doc-cards">' + ADVOCATES.map(function(a) {
+      return '<div class="doc-card">' +
+        '<div class="doc-card-name">' + a.name + '</div>' +
+        '<div class="doc-card-specialty">' + a.specialty + '</div>' +
+        '<p class="doc-card-desc">' + a.description + '</p>' +
+        '<div class="doc-card-days">Available: ' + a.daysLabel + '</div>' +
+        '<button class="doc-book-btn" data-advocate-id="' + a.id + '" type="button">Schedule Consultation</button>' +
+        '</div>';
+    }).join('') + '</div>';
+
+    botMessage(html, [{ label: 'Main Menu', action: goMainMenu }], {
+      afterRender: function(wrap) {
+        wrap.querySelectorAll('.doc-book-btn').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            const a = getAdvocate(btn.dataset.advocateId);
+            addUserMessage('Schedule with ' + a.name);
+            goBookingAdvocate(a.id);
+          });
+        });
+      }
+    });
+  }
+
+  /* =========================================================
+     7. OFFICE HOURS
+     ========================================================= */
+  function goTimings() {
+    let html = '<div class="hours-list">' + FIRM.hours.map(function(h) {
+      return '<div class="hours-row"><span>' + h.days + '</span><strong>' + h.time + '</strong></div>';
+    }).join('') + '</div>';
+    html += '<p>📍 ' + FIRM.location + '<br>📞 ' + FIRM.phone + '</p>';
+    html += '<p>Would you like to schedule a consultation?</p>';
+    botMessage(html, [
+      { label: 'Schedule Consultation', action: goBookingStart },
+      { label: 'Main Menu', action: goMainMenu }
+    ]);
+  }
+
+  /* =========================================================
+     8. CHECK AVAILABILITY
+     ========================================================= */
+  function goAvailability() {
+    botMessage('Which advocate would you like to check?', ADVOCATES.map(function(a) {
+      return { label: a.name, action: function() { goAvailabilityFor(a.id); } };
+    }));
+  }
+  function goAvailabilityFor(advocateId) {
+    const a = getAdvocate(advocateId);
+    let html = '<p><strong>' + a.name + '</strong> — ' + a.specialty + '</p>';
+    Object.keys(a.slots).forEach(function(date) {
+      html += '<div class="avail-date">' + date + '</div><ul class="avail-times">';
+      a.slots[date].forEach(function(t) { html += '<li>' + t + '</li>'; });
+      html += '</ul>';
+    });
+    html += '<p class="demo-note">These are demo availability values only.</p>';
+    botMessage(html, [
+      { label: 'Schedule with ' + a.name, action: function() { goBookingAdvocate(advocateId); } },
+      { label: 'Main Menu', action: goMainMenu }
+    ]);
+  }
+
+  /* =========================================================
+     9. CONSULTATION BOOKING FLOW
+     ========================================================= */
+  let booking = {};
+
+  function goBookingStart() {
+    booking = {};
+    botMessage('Which advocate would you like to consult?', ADVOCATES.map(function(a) {
+      return { label: a.name, action: function() { goBookingAdvocate(a.id); } };
+    }).concat([{ label: 'No preference', action: function() { goBookingAdvocate(null); } }]));
+  }
+
+  function goBookingAdvocate(advocateId) {
+    booking.advocateId = advocateId;
+    let dateButtons = [];
+    if (advocateId) {
+      const a = getAdvocate(advocateId);
+      dateButtons = Object.keys(a.slots).map(function(date) {
+        return { label: date, action: function() { goBookingDate(date); } };
+      });
+    } else {
+      ADVOCATES.forEach(function(a) {
+        Object.keys(a.slots).forEach(function(date) {
+          dateButtons.push({ label: date + ' — ' + a.name, action: function() { booking.advocateId = a.id; goBookingDate(date); } });
+        });
+      });
+    }
+    botMessage('Here are the available dates:', dateButtons);
+  }
+
+  function goBookingDate(date) {
+    booking.date = date;
+    const a = getAdvocate(booking.advocateId);
+    const timeButtons = a.slots[date].map(function(t) {
+      return { label: t, action: function() { goBookingTime(t); } };
+    });
+    botMessage('What time works for you?', timeButtons);
+  }
+
+  function goBookingTime(time) {
+    booking.time = time;
+    askForText('What is your full name?', 'Enter your full name', function(name) {
+      booking.name = name;
+      askForText('What is the best phone number to reach you?', 'Enter your phone number', function(phone) {
+        booking.phone = phone;
+        goBookingMatter();
+      });
+    });
+  }
+
+  function goBookingMatter() {
+    botMessage('What is this consultation regarding?', [
+      { label: 'Initial Consultation', action: function() { goBookingMatterPicked('Initial Consultation'); } },
+      { label: 'Contract Review', action: function() { goBookingMatterPicked('Contract Review'); } },
+      { label: 'Case Evaluation', action: function() { goBookingMatterPicked('Case Evaluation'); } },
+      { label: 'Property Dispute', action: function() { goBookingMatterPicked('Property Dispute'); } },
+      { label: 'Family Matter', action: function() { goBookingMatterPicked('Family Matter'); } },
+      { label: 'Other', action: function() { askForText('Please briefly describe your matter:', 'e.g. Contract dispute', function(text) { goBookingMatterPicked(text); }); } }
+    ]);
+  }
+
+  function goBookingMatterPicked(matter) {
+    booking.matter = matter;
+    booking.docket = docketNumber();
+    goBookingConfirm();
+  }
+
+  function goBookingConfirm() {
+    const a = getAdvocate(booking.advocateId);
+    const html =
+      '<div class="ticket">' +
+        '<div class="ticket-stamp"><span>Matter Intake</span><span>' + booking.docket + '</span></div>' +
+        '<div class="ticket-body">' +
+          '<div class="ticket-row"><span>Client</span><strong>' + escapeHtml(booking.name) + '</strong></div>' +
+          '<div class="ticket-row"><span>Advocate</span><strong>' + a.name + '</strong></div>' +
+          '<div class="ticket-row"><span>Date</span><strong>' + booking.date + '</strong></div>' +
+          '<div class="ticket-row"><span>Time</span><strong>' + booking.time + '</strong></div>' +
+          '<div class="ticket-row"><span>Phone</span><strong>' + escapeHtml(booking.phone) + '</strong></div>' +
+          '<div class="ticket-row"><span>Matter</span><strong>' + escapeHtml(booking.matter) + '</strong></div>' +
+        '</div>' +
+      '</div>';
+    botMessage(html, [
+      { label: 'Confirm', action: goBookingSubmit },
+      { label: 'Change Details', action: goBookingStart }
+    ]);
+  }
+
+  function goBookingSubmit() {
+    const a = getAdvocate(booking.advocateId);
+    saveConsultation({
+      id: booking.docket,
+      clientName: booking.name,
+      phone: booking.phone,
+      advocate: a.name,
+      date: booking.date,
+      time: booking.time,
+      matter: booking.matter,
+      status: 'Pending',
+      submittedAt: new Date().toISOString()
+    });
+    booking = {};
+    botMessage('Your consultation request has been sent to our intake team. They will confirm shortly.', [
+      { label: 'Main Menu', action: goMainMenu }
+    ]);
+  }
+
+  /* =========================================================
+     10. HUMAN HANDOFF — Intake Team
+     ========================================================= */
+  function goIntake() {
+    botMessage("Of course. I'll send your request to our intake team.", []);
+    askForText('What\'s your name?', 'Enter your full name', function(name) {
+      askForText('What\'s the best phone number to reach you?', 'Enter your phone number', function(phone) {
+        askForText('What would you like to tell our intake team?', 'Type your message', function(message) {
+          saveIntakeRequest({
+            id: 'REQ-' + Date.now(),
+            clientName: name,
+            phone: phone,
+            message: message,
+            status: 'Waiting for Intake',
+            submittedAt: new Date().toISOString()
+          });
+          botMessage('Thank you. Your message has been sent to our intake team.', [
+            { label: 'Main Menu', action: goMainMenu }
+          ]);
+        });
+      });
+    });
+  }
+
+  /* =========================================================
+     11. FAQ
+     ========================================================= */
+  function goFAQ() {
+    botMessage('What would you like to know?', FAQ.map(function(item) {
+      return { label: item.q, action: function() { goFAQAnswer(item); } };
+    }).concat([{ label: 'Main Menu', action: goMainMenu }]));
+  }
+  function goFAQAnswer(item) {
+    botMessage(item.a, [
+      { label: 'Schedule Consultation', action: goBookingStart },
+      { label: 'Talk to Intake Team', action: goIntake },
+      { label: 'Main Menu', action: goMainMenu }
+    ]);
+  }
+
+  /* =========================================================
+     12. LEGAL SAFETY
+     ========================================================= */
+  function goLegalSafety() {
+    botMessage("I'm not able to provide legal advice or predict case outcomes — only a licensed advocate can assess your matter. I can help you schedule a consultation with one of our advocates.", [
+      { label: 'Schedule Consultation', action: goBookingStart },
+      { label: 'Talk to Intake Team', action: goIntake }
+    ]);
+  }
+
+  /* =========================================================
+     13. UNKNOWN COMMAND
+     ========================================================= */
+  function goUnknown() {
+    botMessage("I'm not sure I can help with that through the assistant. Please choose an option below or contact our intake team.", [
+      { label: 'Schedule Consultation', action: goBookingStart },
+      { label: 'Advocates', action: goAdvocates },
+      { label: 'Availability', action: goAvailability },
+      { label: 'Office Hours', action: goTimings },
+      { label: 'Common Questions', action: goFAQ },
+      { label: 'Talk to Intake Team', action: goIntake }
+    ]);
+  }
+
+})();
+</script>
+</body>
+</html>
